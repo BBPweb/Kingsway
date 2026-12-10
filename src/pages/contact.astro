@@ -20,12 +20,13 @@ const subjectOptions = [
 ];
 
 const directContacts = [
-  { label: 'General enquiries',         email: 'info@kingswayinternational.co.uk' },
-  { label: 'Commercial and sales',      email: 'sales@kingswayinternational.co.uk' },
-  { label: 'Procurement and sourcing',  email: 'sourcing@kingswayinternational.co.uk' },
-  { label: 'Quality and compliance',    email: 'quality@kingswayinternational.co.uk' },
-  { label: 'Press and media',           email: 'press@kingswayinternational.co.uk' },
-  { label: 'Careers',                   email: 'careers@kingswayinternational.co.uk' },
+  { label: 'General Enquiries & HR', emails: ['info@kingswayuk.com'] },
+  { label: 'Finance', emails: ['accounts@kingswayuk.com'] },
+  { label: 'Customer Feedback & Suggestions', emails: ['Customerservice@kingswayuk.com'] },
+  {
+    label: 'Sales Enquiries',
+    emails: ['joseph@kingswayuk.com', 'nidheesh@kingswayuk.com', 'haseeb@kingswayuk.com'],
+  },
 ];
 ---
 
@@ -154,7 +155,11 @@ const directContacts = [
               {directContacts.map(c => (
                 <li class="sidebar-item">
                   <p class="sidebar-item-label">{c.label}</p>
-                  <a href={`mailto:${c.email}`} class="sidebar-item-value">{c.email}</a>
+                  <div class="sidebar-item-emails">
+                    {c.emails.map(email => (
+                      <a href={`mailto:${email}`} class="sidebar-item-value">{email}</a>
+                    ))}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -319,12 +324,12 @@ const directContacts = [
             return response.json().then(function (err) {
               throw new Error(err && err.error ? err.error : 'Network error');
             }).catch(function () {
-              throw new Error('We could not send your enquiry. Please try again or email info@kingswayinternational.co.uk.');
+              throw new Error('We could not send your enquiry. Please try again or email info@kingswayuk.com.');
             });
           }
         })
         .catch(function (err) {
-          status.textContent = err.message || 'Something went wrong. Please try again or email info@kingswayinternational.co.uk.';
+          status.textContent = err.message || 'Something went wrong. Please try again or email info@kingswayuk.com.';
           status.className = 'form-status form-status--error';
         })
         .then(function () {
@@ -407,6 +412,7 @@ const directContacts = [
   .sidebar-heading--space { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
   .sidebar-list { display: grid; gap: 1rem; padding: 0; margin: 0; list-style: none; }
   .sidebar-item-label { margin: 0 0 0.3rem; color: var(--grey); font-size: 0.75rem; }
+  .sidebar-item-emails { display: grid; gap: 0.3rem; }
   .sidebar-item-value { color: var(--primary-dark); font-size: 0.875rem; font-weight: 600; overflow-wrap: anywhere; text-decoration: none; }
   .sidebar-item-value:hover { text-decoration: underline; text-underline-offset: 4px; }
   .sidebar-text { font-size: 0.9375rem; line-height: 1.8; color: var(--ink-soft); }
